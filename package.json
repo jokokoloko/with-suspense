@@ -80,8 +80,12 @@
     "access": "public"
   },
   "lint-staged": {
-    "*": "prettier --write --ignore-unknown",
+    "!(*.md)": "prettier --write --ignore-unknown",
     "*.{js,jsx,ts,tsx,mjs}": "eslint --fix",
-    "*.md": "markdownlint-cli2 --fix"
+    "*.md": [
+      "markdownlint-cli2 --fix",
+      "prettier --write",
+      "markdownlint-cli2"
+    ]
   }
 }
